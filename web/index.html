@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mi-share</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>mi<span>·</span>share</h1>
+    <p class="sub" id="connState">connecting…</p>
+  </header>
+
+  <section id="sendCard" class="card">
+    <h2>Send files</h2>
+    <div class="row">
+      <input id="deviceName" placeholder="Your device name" maxlength="40">
+      <input id="sessionTitle" placeholder="Session name (optional)" maxlength="60">
+    </div>
+    <label id="dropZone" for="fileInput">
+      <span class="dz-text">Tap or drop files here</span>
+      <span class="dz-hint">Any type, any size. Nothing leaves your network.</span>
+    </label>
+    <input id="fileInput" type="file" multiple hidden>
+    <div id="uploadList"></div>
+  </section>
+
+  <section id="sessionsCard" class="card">
+    <h2>Active sessions</h2>
+    <div id="sessionList"><p class="empty">No active sessions yet.</p></div>
+  </section>
+
+  <section id="troubleCard" class="card">
+    <h2>Troubleshooting</h2>
+    <details><summary>Device can't see this server</summary>
+      <p>Both devices must be on the same Wi-Fi or LAN. Mobile hotspots work too. Some guest or office networks block device-to-device traffic (AP isolation); switch to a normal network.</p></details>
+    <details><summary>Upload stuck or very slow</summary>
+      <p>Speed depends on your Wi-Fi. Keep the devices close to the router, or use a 5 GHz network. Pause other heavy downloads.</p></details>
+    <details><summary>Can't open the page</summary>
+      <p>Type the address shown in the server window, for example <code>http://192.168.1.10:8461</code>, in your browser. Make sure the firewall allows mi-share on private networks.</p></details>
+    <details><summary>Files won't download on iPhone</summary>
+      <p>Tap and hold the file, then choose Download. Safari sometimes blocks automatic downloads of large files.</p></details>
+    <details><summary>Session disappeared</summary>
+      <p>Sessions expire after 6 hours of inactivity, and files are removed with them. Send again to create a fresh session.</p></details>
+  </section>
+
+  <footer>mi-share · local transfers only · sessions expire after 6 h</footer>
+</main>
+
+<div id="sessionModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle">Session</h3>
+      <button class="icon-btn" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <p class="sub" id="modalMeta"></p>
+    <div id="modalFiles"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

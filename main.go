@@ -4,6 +4,7 @@ package main
 import (
 	"embed"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"io/fs"
@@ -13,6 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -22,11 +24,14 @@ import (
 var webFS embed.FS
 
 const (
-	port        = 8461
 	sessionTTL  = 6 * time.Hour
 	maxNameLen  = 120
 	devicesName = "mi-share"
 )
+
+// port is the HTTP and discovery port. Default 8080, changeable with
+// the -port flag or the MISHARE_PORT environment variable.
+var port = 8080
 
 type FileEntry struct {
 	ID       string    `json:"id"`
@@ -177,6 +182,14 @@ func localIP() string {
 }
 
 func main() {
+	if p := os.Getenv("MISHARE_PORT"); p != "" {
+		if n, err := strconv.Atoi(p); err == nil && n > 0 && n < 65536 {
+			port = n
+		}
+	}
+	flag.IntVar(&port, "port", port, "port to listen on (HTTP and discovery)")
+	flag.Parse()
+
 	dir := "mi-share-data"
 	if p := os.Getenv("MISHARE_DIR"); p != "" {
 		dir = p

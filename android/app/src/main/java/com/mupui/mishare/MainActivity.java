@@ -16,7 +16,7 @@ import java.net.SocketTimeoutException;
 
 public class MainActivity extends Activity {
 
-    private static final int PORT = 8461;
+    private static final int DEFAULT_PORT = 8080;
     private static final String DISCOVER_MSG = "MI-SHARE-DISCOVER";
 
     private WebView web;
@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
             socket.setSoTimeout(4000);
             byte[] msg = DISCOVER_MSG.getBytes("UTF-8");
             socket.send(new DatagramPacket(msg, msg.length,
-                    InetAddress.getByName("255.255.255.255"), PORT));
+                    InetAddress.getByName("255.255.255.255"), DEFAULT_PORT));
             byte[] buf = new byte[128];
             DatagramPacket pkt = new DatagramPacket(buf, buf.length);
             try {
@@ -80,14 +80,14 @@ public class MainActivity extends Activity {
         box.addView(title);
 
         TextView hint = new TextView(this);
-        hint.setText("No mi-share server found on this network.\nOpen mi-share on your PC, then type its address, for example 192.168.1.10:8461");
+        hint.setText("No mi-share server found on this network.\nOpen mi-share on your PC, then type its address, for example 192.168.1.10:8080");
         hint.setTextColor(0xFF8B96A5);
         hint.setTextSize(14);
         hint.setPadding(0, 24, 0, 24);
         box.addView(hint);
 
         final EditText input = new EditText(this);
-        input.setHint("192.168.1.10:8461");
+        input.setHint("192.168.1.10:8080");
         input.setTextColor(0xFFE7ECF3);
         input.setHintTextColor(0xFF5B6675);
         box.addView(input);
@@ -97,7 +97,7 @@ public class MainActivity extends Activity {
         go.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 String addr = input.getText().toString().trim();
-                if (!addr.contains(":")) addr += ":" + PORT;
+                if (!addr.contains(":")) addr += ":" + DEFAULT_PORT;
                 setContentView(web);
                 web.loadUrl("http://" + addr);
             }
